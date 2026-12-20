@@ -1,0 +1,69 @@
+# PaceMind recommendation rules (production rules over the check-in frame)
+# Conditions are evaluated on the frame slots: raw inputs, memberships and risk level.
+# Operators allowed: <, <=, >, >=, ==. All conditions in "when" are ANDed.
+# Advice text comes only from this approved list (no medical, diet or medication advice).
+
+rules:
+  - id: A01
+    when:
+      - [risk_level, "==", High]
+    priority: 1
+    advice: >-
+      Your estimated risk is high. Consider talking to someone you trust or the UTM
+      student counselling unit. This tool is not a diagnosis.
+  - id: A02
+    when:
+      - [sleep, "<", 7]
+    priority: 2
+    advice: >-
+      You are sleeping less than the 7-9 hours recommended for young adults. Protect a
+      fixed sleep window before adding more study time.
+  - id: A03
+    when:
+      - [deadlines, ">=", 5]
+    priority: 2
+    advice: >-
+      Several deadlines fall within 14 days. List them by due date and weight, and start
+      the earliest high-weight task first.
+  - id: A04
+    when:
+      - [study, ">", 45]
+    priority: 3
+    advice: >-
+      Your weekly study hours exceed a full-time load. Plan short breaks (e.g. 50/10
+      minutes) and check whether any task can be simplified or postponed.
+  - id: A05
+    when:
+      - [stress, ">=", 7]
+    priority: 3
+    advice: >-
+      Your stress rating is high. Schedule at least one non-study activity you enjoy this
+      week and break large tasks into small steps.
+  - id: A06
+    when:
+      - [study, "<", 15]
+      - [deadlines, ">=", 4]
+    priority: 3
+    advice: >-
+      Several deadlines are close but planned study time is low. Block study sessions in
+      your calendar now to avoid a last-minute rush.
+  - id: A07
+    when:
+      - [risk_level, "==", Moderate]
+    priority: 4
+    advice: >-
+      Your risk is moderate. Use the what-if sliders to see which change (more sleep,
+      fewer hours, spreading deadlines) lowers it most.
+  - id: A08
+    when:
+      - [risk_level, "==", Low]
+    priority: 5
+    advice: >-
+      Your current balance looks sustainable. Keep your routine and check in again next week.
+  - id: A09
+    when:
+      - [sleep, ">", 10]
+    priority: 4
+    advice: >-
+      You report sleeping more than 10 hours. If you often feel tired despite this, consider
+      discussing it with a health professional.
