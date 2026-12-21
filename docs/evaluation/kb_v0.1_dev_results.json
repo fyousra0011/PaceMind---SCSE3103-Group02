@@ -1,0 +1,64 @@
+{
+  "n_profiles": 45,
+  "fuzzy": {
+    "agreement": 0.667,
+    "macro_f1": 0.65,
+    "confusion": [
+      [
+        6,
+        7,
+        0
+      ],
+      [
+        2,
+        9,
+        5
+      ],
+      [
+        0,
+        1,
+        15
+      ]
+    ]
+  },
+  "crisp": {
+    "agreement": 0.533,
+    "macro_f1": 0.523,
+    "confusion": [
+      [
+        13,
+        0,
+        0
+      ],
+      [
+        12,
+        4,
+        0
+      ],
+      [
+        0,
+        9,
+        7
+      ]
+    ]
+  },
+  "boundary_agreement": {
+    "fuzzy": 0.556,
+    "crisp": 0.333
+  },
+  "smoothness_sleep_sweep": {
+    "fuzzy_max_jump": 2.0,
+    "crisp_max_jump": 25.0
+  },
+  "sensitivity": {
+    "scale_0.9": {
+      "agreement": 0.556,
+      "level_changes_vs_base": 12
+    },
+    "scale_1.1": {
+      "agreement": 0.733,
+      "level_changes_vs_base": 9
+    }
+  },
+  "rules_never_fired": []
+}

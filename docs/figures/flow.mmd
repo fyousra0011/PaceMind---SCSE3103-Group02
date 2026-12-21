@@ -1,0 +1,22 @@
+sequenceDiagram
+  autonumber
+  actor S as Student
+  participant UI as Streamlit UI
+  participant V as Validator
+  participant FE as Fuzzy engine
+  participant FR as Check-in frame
+  participant AE as Advice engine
+  S->>UI: study=42, sleep=6.5, deadlines=5, stress=7
+  UI->>V: raw inputs
+  alt invalid (out of range / not a number)
+    V-->>UI: InputError with readable message
+    UI-->>S: show error, nothing stored
+  else valid
+    V->>FE: clean inputs
+    Note over FE: 1. fuzzify: 12 membership degrees<br/>2. fire rules (AND = min)<br/>3. clip outputs, aggregate (max)<br/>4. centroid → 62.1 (Moderate)<br/>if no rule ≥ 0.05 → R00 = 50, low confidence
+    FE->>FR: score, level, memberships, fired rules
+    FR->>AE: frame slots
+    Note over AE: match A01–A09, sort by priority
+    AE-->>UI: advice list
+    UI-->>S: score + level + why + advice + disclaimer
+  end

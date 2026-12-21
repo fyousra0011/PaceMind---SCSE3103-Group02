@@ -1,0 +1,114 @@
+{
+  "rule_count": 26,
+  "development_set": {
+    "n_profiles": 45,
+    "fuzzy": {
+      "agreement": 0.733,
+      "macro_f1": 0.735,
+      "confusion": [
+        [
+          9,
+          4,
+          0
+        ],
+        [
+          3,
+          11,
+          2
+        ],
+        [
+          0,
+          3,
+          13
+        ]
+      ]
+    },
+    "crisp": {
+      "agreement": 0.533,
+      "macro_f1": 0.523,
+      "confusion": [
+        [
+          13,
+          0,
+          0
+        ],
+        [
+          12,
+          4,
+          0
+        ],
+        [
+          0,
+          9,
+          7
+        ]
+      ]
+    },
+    "default_rule_used": 1,
+    "boundary_agreement": {
+      "fuzzy": 0.444,
+      "crisp": 0.333
+    }
+  },
+  "heldout_set": {
+    "n_profiles": 45,
+    "fuzzy": {
+      "agreement": 0.778,
+      "macro_f1": 0.773,
+      "confusion": [
+        [
+          14,
+          1,
+          0
+        ],
+        [
+          4,
+          9,
+          2
+        ],
+        [
+          0,
+          3,
+          12
+        ]
+      ]
+    },
+    "crisp": {
+      "agreement": 0.533,
+      "macro_f1": 0.5,
+      "confusion": [
+        [
+          15,
+          0,
+          0
+        ],
+        [
+          12,
+          3,
+          0
+        ],
+        [
+          1,
+          8,
+          6
+        ]
+      ]
+    },
+    "default_rule_used": 1
+  },
+  "smoothness_sleep_sweep": {
+    "fuzzy_max_jump": 5.990000000000002,
+    "crisp_max_jump": 25.0
+  },
+  "sensitivity": {
+    "scale_0.9": {
+      "agreement": 0.644,
+      "level_changes_vs_base": 13
+    },
+    "scale_1.1": {
+      "agreement": 0.711,
+      "level_changes_vs_base": 11
+    }
+  },
+  "rules_never_fired": []
+}
