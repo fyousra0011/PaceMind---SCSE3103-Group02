@@ -1,0 +1,154 @@
+# PaceMind fuzzy rule base (Mamdani) - KB v0.2 (26 rules + default)
+# Variables: study (weekly study hours), sleep (nightly sleep hours),
+#            deadlines (deadlines in next 14 days), stress (self-rated 0-10)
+# Output:    risk (burnout risk score 0-100) with terms low / moderate / high
+# AND = min, rule implication = min (clipping), aggregation = max,
+# defuzzification = centroid.
+# Each rule carries an ID, its knowledge source and a rationale so that
+# every inference step can be traced back to its origin.
+
+rules:
+  # ---------- HIGH risk: two or more strong strain signals ----------
+  - id: R01
+    if: {stress: high, sleep: insufficient}
+    then: high
+    source: PSS (Cohen et al., 1983); NSF (Hirshkowitz et al., 2015)
+    rationale: High perceived stress combined with short sleep removes the main recovery channel.
+  - id: R02
+    if: {study: heavy, deadlines: many}
+    then: high
+    source: MQF notional learning hours (MQA, 2017)
+    rationale: A study load above full-time notional hours plus clustered deadlines signals overload.
+  - id: R03
+    if: {study: heavy, sleep: insufficient}
+    then: high
+    source: MQA (2017); NSF (2015)
+    rationale: Long study hours that are paid for with sleep are a classic exhaustion pattern.
+  - id: R04
+    if: {deadlines: many, stress: high}
+    then: high
+    source: MBI-SS exhaustion dimension (Schaufeli et al., 2002)
+    rationale: Many near-term deadlines perceived as stressful indicate acute pressure.
+  - id: R05
+    if: {study: heavy, stress: high}
+    then: high
+    source: MBI-SS (2002)
+    rationale: Heavy workload with high stress matches the exhaustion component of student burnout.
+  - id: R06
+    if: {deadlines: many, sleep: insufficient}
+    then: high
+    source: NSF (2015)
+    rationale: Deadline clusters that already cut into sleep tend to escalate.
+  - id: R07
+    if: {stress: high, study: moderate, deadlines: several}
+    then: moderate
+    source: PSS (1983); MBI-SS (2002)
+    rationale: High stress under an otherwise normal but busy load is an early warning (v0.2 - lowered from high, see error analysis).
+
+  # ---------- MODERATE risk: one strong signal or several mild ones ----------
+  - id: R08
+    if: {study: moderate, deadlines: several, stress: medium}
+    then: moderate
+    source: MQA (2017)
+    rationale: A normal full-time week with several deadlines and medium stress is manageable but needs pacing.
+  - id: R09
+    if: {study: heavy, sleep: adequate, stress: low}
+    then: moderate
+    source: MQA (2017); NSF (2015)
+    rationale: Heavy load is partly buffered by adequate sleep and low stress.
+  - id: R10
+    if: {stress: medium, sleep: insufficient}
+    then: moderate
+    source: NSF (2015)
+    rationale: Short sleep with medium stress is a single strain signal that should be watched.
+  - id: R11
+    if: {stress: high, sleep: adequate, deadlines: few}
+    then: moderate
+    source: PSS (1983)
+    rationale: High stress without workload pressure is flagged but not escalated to high risk.
+  - id: R12
+    if: {deadlines: many, sleep: adequate, stress: low}
+    then: moderate
+    source: MBI-SS (2002)
+    rationale: Many deadlines are a pressure source even when the student currently copes well.
+  - id: R13
+    if: {deadlines: several, stress: medium, sleep: insufficient}
+    then: moderate
+    source: PSS (1983); NSF (2015)
+    rationale: Several deadlines with medium stress become a concern once sleep is already short (v0.2 - narrowed).
+  - id: R14
+    if: {study: heavy, deadlines: several, stress: medium}
+    then: moderate
+    source: MQA (2017)
+    rationale: Heavy but not extreme pressure; recommend pacing before it escalates.
+  - id: R15
+    if: {sleep: excessive, stress: high}
+    then: moderate
+    source: NSF (2015)
+    rationale: Sleeping more than recommended together with high stress may reflect fatigue.
+  - id: R16
+    if: {study: moderate, sleep: insufficient}
+    then: moderate
+    source: NSF (2015)
+    rationale: Sleep debt under a normal load is a moderate warning signal.
+
+  # ---------- LOW risk: balanced profiles ----------
+  - id: R17
+    if: {study: light, sleep: adequate, stress: low}
+    then: low
+    source: MQA (2017); NSF (2015)
+    rationale: Light load, healthy sleep and low stress describe a balanced week.
+  - id: R18
+    if: {deadlines: few, stress: low, sleep: adequate}
+    then: low
+    source: NSF (2015); PSS (1983)
+    rationale: No deadline pressure, low stress and adequate sleep.
+  - id: R19
+    if: {study: moderate, sleep: adequate, stress: low}
+    then: low
+    source: MQA (2017)
+    rationale: A normal full-time study load is not a risk factor by itself.
+  - id: R20
+    if: {study: light, deadlines: few}
+    then: low
+    source: MQA (2017)
+    rationale: Little work and few deadlines.
+  - id: R21
+    if: {stress: medium, sleep: adequate, study: light}
+    then: low
+    source: PSS (1983)
+    rationale: Medium stress is common; with light load and good sleep the risk stays low.
+  - id: R22
+    if: {sleep: excessive, stress: low, study: light}
+    then: low
+    source: NSF (2015)
+    rationale: Long sleep alone, without stress or load, is not treated as burnout risk.
+
+  # ---------- added in KB v0.2 after error analysis on the development set ----------
+  - id: R23
+    if: {stress: high, sleep: adequate}
+    then: moderate
+    source: PSS (1983); NSF (2015)
+    rationale: High stress alone is flagged, but adequate sleep keeps it below high risk.
+  - id: R24
+    if: {deadlines: few, stress: medium}
+    then: low
+    source: PSS (1983)
+    rationale: Medium stress without deadline pressure is common and not a risk on its own.
+  - id: R25
+    if: {deadlines: several, stress: medium, sleep: adequate}
+    then: low
+    source: MQA (2017); NSF (2015)
+    rationale: A typical mid-semester week with healthy sleep is treated as sustainable.
+  - id: R26
+    if: {sleep: insufficient, study: light}
+    then: moderate
+    source: NSF (2015)
+    rationale: Sleep debt is a warning sign even when the study load is light.
+
+# Default rule: applied when no rule fires above the threshold.
+default:
+  id: R00
+  min_strength: 0.05
+  score: 50
+  rationale: Input combination not covered by the rule base; report a neutral score and flag low confidence.
